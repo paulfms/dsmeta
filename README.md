@@ -1,53 +1,51 @@
-# 📱DSMeta SMS 
-O Projeto DSMeta tem o objetivo de listar dados cadastrados no banco de dados, filtrar registros por data e também o envio de um SMS ao funcionário destaque listado.
+# DSMeta
 
-## 🗃️ Estrutura
+**English** · [Português](./README.pt-BR.md)
 
-O Projeto foi dividido entre o backend e frontend da seguinte forma:
+## About
 
-## ⚙️ Backend & Banco de Dados
+Browse paginated sales by date range, compare seller performance, and request an SMS for a sale. The dashboard can be explored with seeded data before configuring a messaging account.
 
-Foi utilizado o Java 17, Nodejs, Spring Boot Initializr e o Maven como gerenciador das seguintes dependências:
+## Screenshots across devices
 
-* Spring Web
-* Spring Data JPA
-* H2 Data Base
-* PostgreSQL Driver
-* Pg Admin 4
-* Spring Security
+![DSMeta · Desktop](https://user-images.githubusercontent.com/15272145/202828325-6b26add0-ce9a-4883-8ddd-23e539cd9518.png)
 
-## 🌟 Frontend
+| Tablet | Mobile |
+| --- | --- |
+| ![DSMeta · Tablet](https://user-images.githubusercontent.com/15272145/202828436-15062822-5680-43b4-b1f9-351e060a6be2.png) | ![DSMeta · Mobile](https://user-images.githubusercontent.com/15272145/202828534-39b496d3-218d-4cbf-be78-a922fcdccd1a.png) |
 
-Foi utilizado o Reactjs 18.0 com a ferramenta de construção Vitejs e suas dependências:
+## Technologies and structure
 
-* React-datepicker 4.8.0
-* React Toastify 9.0.5
-* Axios 0.27.2
-* Typescript
-* Yarn 1.12.19
+| Location | Responsibility |
+| --- | --- |
+| [`frontend/src`](./frontend/src) | React and TypeScript send date filters to the sales endpoint. VITE_BACKEND_URL overrides the local API address. |
+| [`backend/src/main`](./backend/src/main) | Spring Boot queries H2 through JPA. The separate notification endpoint calls Twilio using server-side configuration. |
 
-## ☁️ Deploy & Ferramentas
+```mermaid
+flowchart LR
+  React -->|GET /sales| Sales --> H2
+  React -->|GET /sales/id/notification| SMS --> Twilio
+```
 
-A Aplicação foi hospedada na plataforma netlify e o backend no heroku.
+[Original project notes and acknowledgments](https://github.com/paulfms/dsmeta/blob/254dfd08911ef5b3696df6c4e122f4293216c6bb/README.md)
 
-Link do projeto hospedado: https://dsmeta-sms-paul.netlify.app/
+## How to test locally
 
-## 🗈 SMS
-Foi utilizado o Twilio, possibilitando o envio de SMS sendo o intermediador (Gateway) se comunicando com o backend da aplicação de acordo com variáveis de ambientes.
+Use JDK 17, Node.js and Yarn Classic. The placeholders below let you browse sales locally. To send an actual SMS, supply your own Twilio account and phone numbers.
 
-![sms-dsmeta-cuted](https://user-images.githubusercontent.com/15272145/202864326-448875fd-e782-412b-8949-3a0927af9e4a.jpeg)
+In one terminal, start the local API.
 
-## 🎉 Agradecimentos
+```sh
+cd backend
+TWILIO_SID=demo TWILIO_KEY=demo TWILIO_PHONE_FROM=demo TWILIO_PHONE_TO=demo sh ./mvnw spring-boot:run
+```
 
-Agradeço a grande oportunidade de aprimorar meus conhecimentos com o Professor Dr. Nélio Alves trazendo muita didática e assuntos interessantes abordadas na Semana Spring React da Dev Superior. Meu muito obrigado por toda explicação e paciência ao Projeto DSMeta.
+In a second terminal, start the interface and open the address printed by the development server.
 
-# Screenshots
+```sh
+cd frontend
+yarn install --frozen-lockfile
+yarn dev
+```
 
-## 🖥️ Desktop
-![image](https://user-images.githubusercontent.com/15272145/202828325-6b26add0-ce9a-4883-8ddd-23e539cd9518.png)
-
-## 🖵 Tablet
-![image](https://user-images.githubusercontent.com/15272145/202828436-15062822-5680-43b4-b1f9-351e060a6be2.png)
-
-## 📱 Smartphone
-![image](https://user-images.githubusercontent.com/15272145/202828534-39b496d3-218d-4cbf-be78-a922fcdccd1a.png)
+For a read-only check, request `http://localhost:8080/sales?minDate=2022-01-01&maxDate=2022-12-31`. The seed file includes the invalid date 2022-02-29, so H2 skips that row during initialization.
