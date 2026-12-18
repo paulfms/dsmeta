@@ -31,7 +31,7 @@ flowchart LR
 
 ## How to test locally
 
-Use JDK 17, Node.js 26 LTS and Yarn Classic. The placeholders below let you browse sales locally. To send an actual SMS, supply your own Twilio account and phone numbers.
+Use JDK 17, Node.js 24 LTS and Yarn Classic. The placeholders below let you browse sales locally. To send an actual SMS, supply your own Twilio account and phone numbers.
 
 In one terminal, start the local API.
 
